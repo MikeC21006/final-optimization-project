@@ -1,0 +1,36 @@
+Generate a synthetic dataset for a college-level multi-objective optimization project focused on fraud detection and transaction approval at JPMorgan Chase.
+
+Create exactly 100 hypothetical banking scenarios.
+
+Each scenario should contain two decision variables:
+
+1. fraud_detection_sensitivity: A value between 0.50 and 0.99 representing how sensitive the fraud detection system is.
+2. manual_review_capacity_rate: A value between 0.005 and 0.10 representing the proportion of transactions that can receive manual review.
+
+Include the following columns:
+
+- scenario_id
+- fraud_detection_sensitivity
+- manual_review_capacity_rate
+- effective_fraud_detection_rate
+- false_positive_rate
+- legitimate_transaction_approval_rate
+- estimated_residual_fraud_loss_usd
+- estimated_manual_review_cost_usd
+- estimated_total_loss_usd
+
+Use these assumptions for the hypothetical scenarios:
+- 100,000 transactions per scenario
+- 0.8% of transactions are fraudulent
+- Average fraud transaction amount is $450
+- Manual review costs $2.25 per reviewed transaction
+
+Make the data demonstrate a realistic tradeoff. Increasing fraud detection sensitivity should generally reduce residual fraud losses, but it may also increase false positives and reduce legitimate transaction approval rates. Increasing manual review capacity should generally improve fraud detection, but it also increases operating costs.
+
+Calculate estimated_total_loss_usd as residual fraud losses plus manual review costs.
+
+The legitimate_transaction_approval_rate must be represented as a decimal between 0 and 1.
+
+Use consistent calculations and realistic variation. Avoid missing values, duplicate scenarios, negative costs, or impossible percentages.
+
+Return the complete dataset as CSV only, with exactly 100 data rows and a header row. Do not include explanations outside the CSV.
