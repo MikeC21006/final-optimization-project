@@ -1,53 +1,91 @@
-# JPMorgan Chase Fraud Detection Optimization
+# Banking Fraud Detection Optimization Project
 
 ## Project Overview
 
-This project explores how JPMorgan Chase could use multi-objective optimization to improve its fraud detection strategies. The goal is to reduce estimated financial losses while maintaining a high approval rate for legitimate transactions.
+This project explores how optimization techniques can help a banking organization balance fraud prevention with customer experience.
 
-## Business Problem
+The project uses a synthetic dataset of 100 banking fraud scenarios to evaluate different fraud detection sensitivity and manual review capacity settings.
 
-Banks need to prevent fraudulent transactions while making sure legitimate customers can complete their transactions without unnecessary delays or rejections. Increasing fraud detection can reduce losses, but it can also increase false positives and negatively affect customer experience.
+The two main objectives are:
 
-## Objectives
+- Minimize estimated fraud-related and manual review losses.
+- Maximize legitimate transaction approval rates.
 
-- **Primary Objective:** Minimize estimated total financial losses.
-- **Secondary Objective:** Maximize the legitimate transaction approval rate.
+The project was developed in two phases. Phase 1 focuses on Pareto optimization, while Phase 2 develops a constraint-aware decision agent to recommend strategies based on business priorities.
 
-## Dataset
+## Phase 1: Pareto Optimization
 
-This project uses 100 synthetic scenarios generated for the optimization analysis. The dataset includes fraud detection sensitivity, manual review capacity, estimated fraud losses, review costs, and legitimate transaction approval rates.
+Phase 1 involved creating and analyzing a synthetic banking fraud dataset containing 100 scenarios.
 
-The dataset is stored in `data/banking_fraud_scenarios.csv`. The prompt used to generate the dataset is also included in the data folder.
+The dataset includes:
+- Fraud detection sensitivity
+- Manual review capacity
+- Effective fraud detection rate
+- False positive rate
+- Legitimate transaction approval rate
+- Estimated residual fraud loss
+- Estimated manual review cost
+- Estimated total loss
 
-## Optimization Methods
+### Phase 1 Results
 
-The project uses Pareto frontier analysis to identify efficient scenarios and compare different strategies.
+- Total scenarios evaluated: 100
+- Pareto-efficient scenarios: 10
+- Dominated scenarios: 90
 
-Five strategic approaches are evaluated:
+The Pareto analysis demonstrated the tradeoff between reducing estimated fraud losses and maintaining legitimate transaction approvals.
 
-1. Balanced strategy
-2. Equity strategy
-3. Loss priority strategy
-4. Approval priority strategy
-5. Custom weighted strategy
+## Phase 2: Constraint-Aware Decision Agent
 
-## Key Findings
+Phase 2 expanded the project by creating a DecisionAgent class that evaluates feasible solutions and selects recommendations based on business priorities.
 
-The analysis identified 10 Pareto-efficient scenarios and 90 dominated scenarios. Increasing fraud detection sensitivity reduced estimated total losses but also lowered legitimate transaction approval rates.
+### Business Constraints
 
-The results demonstrate the tradeoff between fraud prevention, operating costs, and customer experience.
+Four hypothetical business constraints were applied:
 
-## Visualizations
+1. Estimated total loss cannot exceed $150,000.
+2. Legitimate transaction approval must remain at or above 95%.
+3. False positive rate cannot exceed 5%.
+4. Manual review capacity cannot exceed 1%.
 
-The `images/` folder contains the exploratory charts and the final three-panel Pareto analysis visualization.
+After applying these constraints:
 
-## Limitations
+- Original Pareto solutions: 10
+- Feasible solutions: 7
+- Infeasible solutions: 3
 
-The dataset is synthetic and uses simplified assumptions. The results do not represent actual JPMorgan Chase transaction data or real fraud detection performance. Additional real-world data and variables would be needed for practical implementation.
+### Decision Agent Features
 
-## Project Files
+The Decision Agent supports four strategies:
 
-- `optimization_engine.ipynb` - Main optimization notebook.
-- `data/` - Synthetic dataset and generation prompt.
-- `images/` - Exploratory and optimization visualizations.
-- `requirements.txt` - Required Python libraries.
+- Loss Priority: Selects the solution with the lowest estimated total loss.
+- Approval Priority: Selects the solution with the highest legitimate transaction approval rate.
+- Balanced: Considers both objectives using normalized scores.
+- Equity: Selects the solution with the closest normalized objective scores.
+
+The agent also provides explanations, tests different business scenarios, generates executive summaries, and performs what-if analysis.
+
+### Scenario Testing Results
+
+Three business scenarios were evaluated:
+
+| Scenario | Estimated Total Loss | Approval Rate |
+|---|---:|---:|
+| Increased Fraud Risk | $24,249.60 | 95.35% |
+| Customer Experience Focus | $141,467.40 | 98.46% |
+| Normal Operations | $63,322.20 | 96.39% |
+
+The results demonstrate how recommendations change depending on whether the business prioritizes fraud reduction, customer experience, or a balance between both objectives.
+
+## Final Recommendation
+
+The project recommends the Balanced strategy for the hypothetical JPMorgan Chase business scenario.
+
+Recommended settings:
+
+- Fraud Detection Sensitivity: 0.827
+- Manual Review Capacity: 0.50%
+- Estimated Total Loss: $63,322.20
+- Legitimate Transaction Approval: 96.39%
+
+This strategy provides a middle ground between reducing estimated fraud losses and maintaining a high legitimate transaction approval rate. It also satisfies all four hypothetical business constraints.

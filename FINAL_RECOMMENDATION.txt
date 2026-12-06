@@ -1,0 +1,69 @@
+
+============================================================
+FINAL RECOMMENDATION: JPMORGAN CHASE FRAUD DETECTION
+============================================================
+
+BUSINESS SCENARIO
+JPMorgan Chase faces the challenge of protecting customers
+from increasingly sophisticated fraud and AI-enabled scams
+while maintaining a positive customer experience.
+
+RECOMMENDED STRATEGY
+Balanced Fraud Detection Strategy
+
+Recommended Fraud Detection Sensitivity:
+0.827
+
+Recommended Manual Review Capacity:
+0.50%
+
+Estimated Total Loss:
+$63,322.20
+
+Legitimate Transaction Approval:
+96.39%
+
+ALTERNATIVE STRATEGIES
+
+Loss Priority:
+Estimated Loss: $24,249.60
+Approval Rate: 95.35%
+
+Approval Priority:
+Estimated Loss: $141,467.40
+Approval Rate: 98.46%
+
+Equity:
+Estimated Loss: $82,858.50
+Approval Rate: 96.90%
+
+REASON FOR RECOMMENDATION
+The balanced strategy provides a reasonable middle ground
+between reducing fraud-related losses and maintaining a high
+legitimate transaction approval rate.
+
+It meets all four hypothetical business constraints and
+provides a practical alternative to focusing entirely on
+fraud reduction or customer approval.
+
+EXPECTED BENEFITS
+- Reduces estimated fraud-related losses.
+- Maintains legitimate transaction approval above 95%.
+- Keeps manual review capacity within the defined limit.
+- Balances fraud prevention with customer experience.
+
+IMPLEMENTATION
+The bank could test the recommended settings in a controlled
+environment, monitor fraud and approval performance, and
+adjust the detection strategy as new patterns emerge.
+
+MODEL LIMITATIONS
+This recommendation uses a synthetic dataset based on
+100,000 assumed transactions per scenario, an assumed fraud
+rate of 0.8%, and an average fraud transaction amount of $450.
+
+The business constraints are hypothetical project assumptions.
+These estimates do not represent JPMorgan Chase's actual
+internal data, policies, or financial forecasts.
+
+============================================================
